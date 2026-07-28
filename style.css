@@ -1,0 +1,331 @@
+/* ============================================
+   Jesús Mena Amador — Resume site
+   Palette: forest ink / warm paper / moss accent
+   ============================================ */
+
+:root {
+  --ink: #16302B;         /* deep forest, near-black — primary text */
+  --paper: #FAF8F3;       /* warm off-white background */
+  --paper-raised: #FFFFFF;
+  --moss: #2F6F4E;        /* primary accent green */
+  --moss-soft: #E4EEE7;   /* pale green for chips/backgrounds */
+  --sage: #7C9686;        /* muted secondary text */
+  --line: #DAD4C4;        /* hairline dividers */
+  --gold: #B08D57;        /* rare warm accent, used sparingly */
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* Fluid sidebar width: scales with viewport instead of a fixed px value,
+     so it adapts automatically to any monitor width/orientation. */
+  --sidebar-w: clamp(260px, 23vw, 360px);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.layout {
+  min-height: 100vh;
+}
+
+/* ---------- Sidebar ----------
+   Fixed to the true viewport edge so the dark background reaches
+   the screen border, independent of the centered content column. */
+.sidebar {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 48px clamp(20px, 2.2vw, 32px);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-w);
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.main {
+  margin-left: var(--sidebar-w);
+  max-width: 1040px;
+}
+
+.sidebar .name {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 4px;
+}
+
+.sidebar .role {
+  color: var(--moss-soft);
+  font-size: 0.92rem;
+  margin: 0 0 28px;
+  opacity: 0.85;
+}
+
+.sidebar .lang-switch {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--paper);
+  border: 1px solid rgba(250,248,243,0.3);
+  border-radius: 3px;
+  padding: 5px 10px;
+  text-decoration: none;
+  margin-bottom: 16px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.sidebar .lang-switch:hover {
+  border-color: var(--moss-soft);
+  background: rgba(255,255,255,0.06);
+}
+
+/* Two-column layout for the Technical Skills groups, so they fill
+   the sidebar width instead of stacking in one narrow column. */
+.skills-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 20px;
+}
+
+.sidebar h3:first-of-type { margin-top: 4px; }
+
+.sidebar h3 {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--moss-soft);
+  opacity: 0.7;
+  margin: 28px 0 10px;
+}
+
+.sidebar .contact-list,
+.sidebar .skill-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.86rem;
+}
+
+.sidebar .contact-list li { margin-bottom: 8px; word-break: break-word; }
+.sidebar .contact-list a { color: var(--paper); text-decoration: none; border-bottom: 1px solid rgba(250,248,243,0.25); }
+.sidebar .contact-list a:hover { border-color: var(--moss-soft); }
+
+.sidebar .skill-group { margin-bottom: 14px; }
+.sidebar .skill-group .label { color: var(--sage); font-size: 0.74rem; display: block; margin-bottom: 3px; }
+.sidebar .skill-group .items { color: var(--paper); font-size: 0.85rem; opacity: 0.92; }
+
+/* ---------- Main content ---------- */
+.main {
+  padding: 56px clamp(40px, 5vw, 80px) 80px;
+  box-sizing: border-box;
+}
+
+.hero-about {
+  max-width: 62ch;
+  margin-bottom: 48px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin: 0 0 10px;
+}
+
+.hero-about p {
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin: 0;
+}
+
+section.block { margin-bottom: 44px; }
+
+section.block > h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+section.block > h2 .count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--sage);
+  font-weight: 400;
+}
+
+/* Timeline for professional experience — legitimate use of a
+   sequence marker since roles are chronological */
+.timeline { position: relative; padding-left: 22px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px; top: 6px; bottom: 6px;
+  width: 1px;
+  background: var(--line);
+}
+
+.entry { position: relative; margin-bottom: 26px; }
+.entry::before {
+  content: '';
+  position: absolute;
+  left: -22px; top: 6px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--moss);
+}
+
+.entry .entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-bottom: 4px;
+}
+
+.entry .role-title { font-weight: 600; font-size: 0.98rem; }
+.entry .org { color: var(--moss); font-weight: 500; }
+.entry .dates {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--sage);
+  white-space: nowrap;
+}
+
+.entry p { margin: 6px 0 0; font-size: 0.92rem; color: #33443E; }
+
+/* Academic project cards */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.project-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px;
+}
+
+.project-card .p-title { font-weight: 600; font-size: 0.92rem; margin-bottom: 2px; }
+.project-card .p-date { font-family: var(--font-mono); font-size: 0.68rem; color: var(--moss); margin-bottom: 8px; display: block; }
+.project-card p { margin: 0; font-size: 0.86rem; color: #33443E; }
+
+/* Simple list sections (education, certs, activities) */
+.simple-list { list-style: none; padding: 0; margin: 0; }
+.simple-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.92rem;
+}
+.simple-list li:last-child { border-bottom: none; }
+.simple-list .item-name { font-weight: 500; }
+.simple-list .item-org { color: var(--sage); font-size: 0.85rem; }
+.simple-list .item-date { font-family: var(--font-mono); font-size: 0.72rem; color: var(--sage); white-space: nowrap; }
+
+/* Chips for cert/activity meta, used sparingly */
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--moss);
+  background: var(--moss-soft);
+  padding: 2px 7px;
+  border-radius: 3px;
+  margin-left: 8px;
+}
+
+footer.site-footer {
+  color: var(--sage);
+  font-size: 0.78rem;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+footer.site-footer a { color: var(--moss); text-decoration: none; }
+
+/* ---------- Mobile menu toggle + backdrop ----------
+   Hidden by default (desktop). Shown only under the narrow-width
+   breakpoint below, where the sidebar becomes an off-canvas drawer. */
+.mobile-menu-toggle {
+  display: none;
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 50;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid rgba(250,248,243,0.3);
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.mobile-menu-toggle .close-label { display: none; }
+.mobile-menu-toggle[aria-expanded="true"] .open-label { display: none; }
+.mobile-menu-toggle[aria-expanded="true"] .close-label { display: inline; }
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 30;
+}
+.sidebar-backdrop.visible { display: block; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .main { margin-left: 0; padding: 40px 24px 60px 24px; }
+
+  .mobile-menu-toggle { display: inline-block; }
+
+  /* Sidebar becomes an off-canvas drawer that slides in from the
+     left edge — it stays a side panel instead of stacking on top
+     of the page content. */
+  .sidebar {
+    width: min(300px, 82vw);
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    z-index: 40;
+  }
+  .sidebar.mobile-open { transform: translateX(0); }
+}
+
+@media (max-width: 480px) {
+  .skills-columns { grid-template-columns: 1fr; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
