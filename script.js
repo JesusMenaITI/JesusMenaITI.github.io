@@ -4,8 +4,8 @@
 // (i.e. everyone browsing normally) sees and can click it exactly as
 // a normal mailto link.
 (function () {
-  var user = "jesus.mena.iti";
-  var domain = "gmail.com";
+  var user = "jesusmena.IT";
+  var domain = "proton.me";
   var el = document.getElementById("email-link");
   if (!el) return;
   var address = user + "@" + domain;
@@ -23,25 +23,43 @@
   if (!toggle || !sidebar || !backdrop) return;
 
   function openMenu() {
-    sidebar.classList.add("mobile-open");
+    sidebar.classList.remove("mobile-closed");
     backdrop.classList.add("visible");
     toggle.setAttribute("aria-expanded", "true");
   }
+
   function closeMenu() {
-    sidebar.classList.remove("mobile-open");
-    backdrop.classList.remove("visible");
-    toggle.setAttribute("aria-expanded", "false");
+      sidebar.classList.add("mobile-closed");
+      backdrop.classList.remove("visible");
+      toggle.setAttribute("aria-expanded", "false");
   }
 
   toggle.addEventListener("click", function () {
-    if (sidebar.classList.contains("mobile-open")) {
-      closeMenu();
-    } else {
-      openMenu();
-    }
+      if (sidebar.classList.contains("mobile-closed")) {
+          openMenu();
+      } else {
+          closeMenu();
+      }
   });
   backdrop.addEventListener("click", closeMenu);
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeMenu();
+  });
+
+
+  // Sync sidebar state on resize
+  window.addEventListener("resize", function () {
+      if (window.innerWidth > 860) {
+          // Desktop: remove all mobile state
+          sidebar.classList.remove("mobile-closed");
+          backdrop.classList.remove("visible");
+          toggle.setAttribute("aria-expanded", "true");
+      } else {
+          // Mobile: if not explicitly closed, ensure it's open
+          if (!sidebar.classList.contains("mobile-closed")) {
+              backdrop.classList.add("visible");
+              toggle.setAttribute("aria-expanded", "true");
+          }
+      }
   });
 })();

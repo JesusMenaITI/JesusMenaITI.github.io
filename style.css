@@ -314,12 +314,12 @@ footer.site-footer a { color: var(--moss); text-decoration: none; }
      of the page content. */
   .sidebar {
     width: min(300px, 82vw);
-    transform: translateX(-100%);
+    transform: translateX(0);
     transition: transform 0.25s ease;
     z-index: 40;
   }
-  .sidebar.mobile-open { transform: translateX(0); }
-}
+  .sidebar.mobile-closed { transform: translateX(-100%); }
+  }
 
 @media (max-width: 480px) {
   .skills-columns { grid-template-columns: 1fr; }
